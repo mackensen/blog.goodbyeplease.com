@@ -15,7 +15,7 @@
 <meta property="og:description" content="This is a story about Moodle, PHP, Active Directory, OpenLDAP, and how I stared a problem in the face for two days without realizing what I was looking at. Pagination I assumed maintenance of the LDAP">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2018-09-05T15:00:50.000Z">
-<meta property="article:modified_time" content="2025-02-20T03:07:34.770Z">
+<meta property="article:modified_time" content="2026-12-07T03:39:57.146Z">
 <meta property="article:author" content="Charles Fulton">
 <meta property="article:tag" content="Active Directory">
 <meta property="article:tag" content="Moodle">
@@ -119,7 +119,7 @@
       
         <p>This is a story about Moodle, PHP, Active Directory, OpenLDAP, and how I stared a problem in the face for two days without realizing what I was looking at.</p>
 <h3><span id="pagination">Pagination</span></h3>
-<p>I assumed maintenance of the LDAP syncing scripts plugin (‘local_ldap’) in 2016. One thing I did was to add PHPUnit coverge which I wrote about in <a href="https://blog.goodbyeplease.com/2017/03/08/writing-ldap-unit-tests-for-a-moodle-plugin/">Writing LDAP unit tests for a Moodle plugin</a>.</p>
+<p>I assumed maintenance of the LDAP syncing scripts plugin (‘local_ldap’) in 2016. One thing I did was to add PHPUnit coverage which I wrote about in <a href="https://blog.goodbyeplease.com/2017/03/08/writing-ldap-unit-tests-for-a-moodle-plugin/">Writing LDAP unit tests for a Moodle plugin</a>.</p>
 <p>I’ve <a target="_blank" rel="noopener" href="https://moodle.org/mod/forum/discuss.php?d=160751">received reports</a> about a <a target="_blank" rel="noopener" href="https://moodle.org/plugins/local_ldap">possible bug</a> with the plugin, Active Directory, and large numbers of users. After standing up a test Active Directory server (which is a story for another day), I’ve been extending the unit tests for the local_ldap module to take advantage of pagination.</p>
 <p>PHP <a target="_blank" rel="noopener" href="http://php.net/manual/en/function.ldap-control-paged-result.php">added support</a> for LDAP pagination in PHP 5.4. Moodle added support soon after in Moodle 2.4 (<a target="_blank" rel="noopener" href="https://tracker.moodle.org/browse/MDL-36119">MDL-36119</a>). Beyond some ‘range’ queries on the Active Directory side, there wasn’t anything in the plugin using pagination. The queries quickly revealed problems with the Active Directory code:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">1) local_ldap_sync_testcase::test_cohort_group_sync</span><br><span class="line">ldap_list(): Partial search results returned: Sizelimit exceeded</span><br><span class="line"></span><br><span class="line">/var/www/moodle/htdocs/local/ldap/locallib.php:144</span><br><span class="line">/var/www/moodle/htdocs/local/ldap/locallib.php:626</span><br><span class="line">/var/www/moodle/htdocs/local/ldap/tests/sync_test.php:176</span><br><span class="line">/var/www/moodle/htdocs/lib/phpunit/classes/advanced_testcase.php:80</span><br></pre></td></tr></table></figure>
@@ -144,7 +144,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.goodbyeplease.com/2018/09/05/Critical-pagination/" data-id="cuidYu7ySfo5VwTTqlocI10lY" data-title="Critical pagination" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.goodbyeplease.com/2018/09/05/Critical-pagination/" data-id="cuidiidQ8zAfsgm4Ee0Y6i_4L" data-title="Critical pagination" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       

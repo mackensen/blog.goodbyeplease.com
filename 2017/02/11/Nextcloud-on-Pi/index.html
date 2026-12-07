@@ -15,7 +15,7 @@
 <meta property="og:description" content="Following on with running Nextcloud, I decided to play around with Nextcloud. This is very much a work in progress, with all my failures and blind alleys lovingly detailed. Note: some guides refer to">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2017-02-11T16:02:44.000Z">
-<meta property="article:modified_time" content="2025-02-20T03:07:34.796Z">
+<meta property="article:modified_time" content="2026-12-07T03:37:49.715Z">
 <meta property="article:author" content="Charles Fulton">
 <meta property="article:tag" content="Nextcloud">
 <meta property="article:tag" content="Raspberry Pi">
@@ -121,7 +121,7 @@
 <p>At its core Nextcloud is a PHP application; setting those up isn’t complicated and there’s a <a target="_blank" rel="noopener" href="http://unixetc.co.uk/2016/11/20/simple-nextcloud-installation-on-raspberry-pi/">good guide</a> for doing so on a Raspberry Pi. I broke with it and opted for PHP 7 over for performance reasons. I used part of Andy Miller’s <a target="_blank" rel="noopener" href="https://getgrav.org/blog/raspberrypi-nginx-php7-dev">guide</a> for that (ignoring the Nginx stuff) but I found I needed more PHP modules:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt-get install -t stretch php7.0 php7.0-gd php7.0-sqlite3 php7.0-curl php7.0-opcache php7.0-zip php7.0-xml php7.0-mbstring</span><br></pre></td></tr></table></figure>
 <h3><span id="data-storage">Data storage</span></h3>
-<p>I went down a number of blind alleys with the backend. If you’re planning to have the bulk of your storage live external to the Pi you shoud still keep Nextcloud’s data directory local. The first thing I tried doing was simply putting it on an NFS share as I’d done with Plex. This was a bad idea and didn’t work. Nextcloud supports a concept of <a target="_blank" rel="noopener" href="https://docs.nextcloud.com/server/11/admin_manual/configuration_files/external_storage_configuration_gui.html">external storage</a>; users can choose to add Samba shares, Google Drive folders, etc. That’s the proper way to attack the issue.</p>
+<p>I went down a number of blind alleys with the backend. If you’re planning to have the bulk of your storage live external to the Pi you should still keep Nextcloud’s data directory local. The first thing I tried doing was simply putting it on an NFS share as I’d done with Plex. This was a bad idea and didn’t work. Nextcloud supports a concept of <a target="_blank" rel="noopener" href="https://docs.nextcloud.com/server/11/admin_manual/configuration_files/external_storage_configuration_gui.html">external storage</a>; users can choose to add Samba shares, Google Drive folders, etc. That’s the proper way to attack the issue.</p>
 <p>I tried Samba/CIFS first. Mounting a share from the Synology NAS worked fine but after a successful initial sync I encountered <a target="_blank" rel="noopener" href="https://help.nextcloud.com/t/owncloud-sync-constantly-detecting-changes-in-mounted-cifs/1293">an error</a> in which I was notified every couple minutes about remote changes and prompted to resolve them, although no such changes had taken place. I ensured that the clocks were synced between my laptop, the Pi, and the NAS, but didn’t solve it. I think the root cause is <a target="_blank" rel="noopener" href="https://github.com/owncloud/client/issues/5260">this issue</a> in the ownCloud client; it’s solved in master but not in a compiled release. I encountered environment problems trying to compile the client and decided to try a different method.</p>
 <p>Happily, I encountered no problems setting up WebDAV. As with NFS, you do have to <a target="_blank" rel="noopener" href="https://www.synology.com/en-us/knowledgebase/DSM/tutorial/File_Sharing/How_to_access_files_on_Synology_NAS_with_WebDAV">enable it</a> on the Synology NAS, but once you’ve done that you can just add it as external storage. I found that I needed to re-do the sync with the client after changing external storage methods, even though they had the same directory structure. I’m still getting some spurious notifications from the Nextcloud client but they’re infrequent, don’t require action, and don’t steal focus.</p>
 <h3><span id="external-access">External access</span></h3>
@@ -136,7 +136,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.goodbyeplease.com/2017/02/11/Nextcloud-on-Pi/" data-id="cuidRnn7tpxbEjaQSNmdvo7PG" data-title="Nextcloud on Pi" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.goodbyeplease.com/2017/02/11/Nextcloud-on-Pi/" data-id="cuidES1kj7JcKxNQAVCfSenYU" data-title="Nextcloud on Pi" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       

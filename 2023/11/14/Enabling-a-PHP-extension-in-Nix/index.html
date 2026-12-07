@@ -15,7 +15,7 @@
 <meta property="og:description" content="Guide to enabling PHP extensions in a Nix flake environment.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2023-11-14T22:58:10.000Z">
-<meta property="article:modified_time" content="2025-02-20T03:07:34.772Z">
+<meta property="article:modified_time" content="2026-12-07T03:39:48.245Z">
 <meta property="article:author" content="Charles Fulton">
 <meta property="article:tag" content="Nix">
 <meta property="article:tag" content="PHP">
@@ -151,7 +151,7 @@
 <p>…is short-hand for this:</p>
 <figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">a<span class="attr">llSystems</span> <span class="operator">=</span> [</span><br><span class="line">  <span class="string">&quot;x86_64-linux&quot;</span> <span class="comment"># 64-bit Intel/AMD Linux</span></span><br><span class="line">  <span class="string">&quot;aarch64-linux&quot;</span> <span class="comment"># 64-bit ARM Linux</span></span><br><span class="line">  <span class="string">&quot;x86_64-darwin&quot;</span> <span class="comment"># 64-bit Intel macOS</span></span><br><span class="line">  <span class="string">&quot;aarch64-darwin&quot;</span> <span class="comment"># 64-bit ARM macOS</span></span><br><span class="line">];</span><br><span class="line"><span class="attr">forAllSystems</span> <span class="operator">=</span> <span class="params">f:</span> nixpkgs.lib.genAttrs allSystems (<span class="params">system:</span> f &#123;</span><br><span class="line">  <span class="attr">pkgs</span> <span class="operator">=</span> <span class="built_in">import</span> nixpkgs &#123; <span class="keyword">inherit</span> system; &#125;;</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
 <h3><span id="php">PHP</span></h3>
-<p>Something I didn’t  understand when I was starting on this is that every expression is self-contained. Put simply, it’s not enough to configure and enable the MongoDB extension for the PHP cli binary; I need to do that for composer as well. Therefore, let’s create a resuable expression for PHP that does that:</p>
+<p>Something I didn’t  understand when I was starting on this is that every expression is self-contained. Put simply, it’s not enough to configure and enable the MongoDB extension for the PHP cli binary; I need to do that for composer as well. Therefore, let’s create a reusable expression for PHP that does that:</p>
 <figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">p<span class="attr">hp74</span> <span class="operator">=</span> (phps.packages.$&#123;system&#125;.php74.buildEnv &#123;</span><br><span class="line">  <span class="attr">extensions</span> <span class="operator">=</span> (&#123; enabled, all &#125;: enabled <span class="operator">++</span> (<span class="keyword">with</span> all; [</span><br><span class="line">    mongodb</span><br><span class="line">  ]));</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
 <p>That gives me a PHP 7.4 definition that includes the MongoDB extension.</p>
 <h3><span id="shell">Shell</span></h3>
@@ -162,7 +162,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.goodbyeplease.com/2023/11/14/Enabling-a-PHP-extension-in-Nix/" data-id="cuidCOQQ9tpc5zPVVH8IwXb1B" data-title="Enabling a PHP extension in Nix" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.goodbyeplease.com/2023/11/14/Enabling-a-PHP-extension-in-Nix/" data-id="cuidETonL38ZAPcd0oUuxcZP6" data-title="Enabling a PHP extension in Nix" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       

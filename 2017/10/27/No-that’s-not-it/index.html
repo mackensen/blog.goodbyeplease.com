@@ -15,7 +15,7 @@
 <meta property="og:description" content="This is a story of how a log file that got too large degraded a production system for a couple days. It illustrates what happens if you dive into a problem without stepping back and asking basic quest">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2017-10-27T17:24:33.000Z">
-<meta property="article:modified_time" content="2025-02-20T03:07:34.798Z">
+<meta property="article:modified_time" content="2026-12-07T03:37:44.211Z">
 <meta property="article:author" content="Charles Fulton">
 <meta property="article:tag" content="Postfix">
 <meta property="article:tag" content="Redmine">
@@ -143,9 +143,9 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">message_size_limit=52428800</span><br><span class="line">mailbox_size_limit=52428800</span><br></pre></td></tr></table></figure>
 <p>It’s not clear to me why those limits would affect Postfix’s ability to complete the task, but that couldn’t be a coincidence. I manually rotated the log, bounced Apache, and voila—service was restored.</p>
 <h3><span id="lessons">Lessons</span></h3>
-<p>This took longer than it should have to resolve. A few take-aways:</p>
+<p>This took longer than it should have to resolve. A few takeaways:</p>
 <ol>
-<li>Always rotate your logs. Most applications aren’t designed to grapple with large logs and you can enounter odd edge cases as they grow.</li>
+<li>Always rotate your logs. Most applications aren’t designed to grapple with large logs and you can encounter odd edge cases as they grow.</li>
 <li>When troubleshooting, figure out your boundaries first. When did it stop working? How broad is the problem?</li>
 <li>Setup monitoring for all sources of failure. This feature died quietly on a Tuesday evening; a colleague notified me the next morning. Repeated failure notifications would have helped me realize that the problem wasn’t as isolated as I thought.</li>
 </ol>
@@ -154,7 +154,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.goodbyeplease.com/2017/10/27/No-that%E2%80%99s-not-it/" data-id="cuidk8y1BcXHmIw_UK7uEPp_W" data-title="No, that&#39;s not it" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.goodbyeplease.com/2017/10/27/No-that%E2%80%99s-not-it/" data-id="cuid5WbmtOHXeEyTo4AmXVYL0" data-title="No, that&#39;s not it" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       

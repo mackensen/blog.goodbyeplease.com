@@ -16,7 +16,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://blog.goodbyeplease.com/2019/02/03/Using-TLS-ALPN-01-on-a-Raspberry-PI/ALPN-not-Apline.jpg">
 <meta property="article:published_time" content="2019-02-03T14:25:22.000Z">
-<meta property="article:modified_time" content="2025-02-20T03:07:34.838Z">
+<meta property="article:modified_time" content="2026-12-07T03:35:58.886Z">
 <meta property="article:author" content="Charles Fulton">
 <meta property="article:tag" content="Let&#39;s Encrypt">
 <meta property="article:tag" content="Raspberry Pi">
@@ -119,7 +119,7 @@
       
         <p><img src="/2019/02/03/Using-TLS-ALPN-01-on-a-Raspberry-PI/ALPN-not-Apline.jpg" alt="I'll always read ALPN as Alpine"></p>
 <p>I run Nextcloud on my Raspberry PI and I have a certificate from Let’s Encrypt on it. I set this up a couple years ago with certbot and it’s been fine. I don’t expose port 80 in my environment so I’ve relied on the TLS-SNI-01 challenge using the certbot client which ships on Raspbian Jessie.</p>
-<p>TLS-SNI-01 is now end-of-life because of <a target="_blank" rel="noopener" href="https://www.zdnet.com/article/lets-encrypt-disables-tls-sni-01-validation/">security vulnerabilities</a> so I needed to find an alternative. There are a couple different challenge methods available. Let’s Encrypt’s cerbot supports <a target="_blank" rel="noopener" href="https://letsencrypt.readthedocs.io/en/latest/challenges.html">two</a>:</p>
+<p>TLS-SNI-01 is now end-of-life because of <a target="_blank" rel="noopener" href="https://www.zdnet.com/article/lets-encrypt-disables-tls-sni-01-validation/">security vulnerabilities</a> so I needed to find an alternative. There are a couple different challenge methods available. Let’s Encrypt’s certbot supports <a target="_blank" rel="noopener" href="https://letsencrypt.readthedocs.io/en/latest/challenges.html">two</a>:</p>
 <ul>
 <li>HTTP-01: a random file is placed in the webroot of your server</li>
 <li>DNS-01: a random TXT record is added to your DNS</li>
@@ -149,7 +149,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.goodbyeplease.com/2019/02/03/Using-TLS-ALPN-01-on-a-Raspberry-PI/" data-id="cuida2K5bYizUTgtiEpZ-YoMX" data-title="Using TLS-ALPN-01 on a Raspberry PI" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.goodbyeplease.com/2019/02/03/Using-TLS-ALPN-01-on-a-Raspberry-PI/" data-id="cuid0pnTZEF4UXbwDViBQn76v" data-title="Using TLS-ALPN-01 on a Raspberry PI" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       

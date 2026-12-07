@@ -15,7 +15,7 @@
 <meta property="og:description" content="I’ve written about how we used Composer to overlay a dependency management system on our existing WordPress ecosystem. The final step was to actually deploy the site somewhere. For that we turned to C">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2017-07-10T19:35:25.000Z">
-<meta property="article:modified_time" content="2025-02-20T03:07:34.820Z">
+<meta property="article:modified_time" content="2026-12-07T03:37:10.692Z">
 <meta property="article:author" content="Charles Fulton">
 <meta property="article:tag" content="Capistrano">
 <meta property="article:tag" content="Submodules">
@@ -137,7 +137,7 @@
 <li>Mounting it as a git submodule, using the official GitHub clone.</li>
 </ol>
 <p>The first option has an interesting technical challenge. The gory details is that a Composer installation overwrites the path it’s installing to. Capistrano executes its shared symlink tasks before Composer installs its packages. If you’re keeping the WordPress installation paths standard, as we did, this means that the symlinks for wp-config.php, .htaccess, and the uploads directory are lost on deployment.</p>
-<p>The second option cuts against the grain of this whole concept, which is to manage versions in their natural place. We wind up muddying WordPress’ revision history. Also, that method makes it too easy to hack core for fun and proft.</p>
+<p>The second option cuts against the grain of this whole concept, which is to manage versions in their natural place. We wind up muddying WordPress’ revision history. Also, that method makes it too easy to hack core for fun and profit.</p>
 <h3><span id="composer">Composer</span></h3>
 <p>For installing the Composer dependencies, there’s a community-maintained <a target="_blank" rel="noopener" href="https://github.com/capistrano/composer">Composer extension</a> for Capistrano. You simply tell Capistrano where your <code>composer.json</code> file is.</p>
 <h3><span id="rollback">Rollback!</span></h3>
@@ -164,7 +164,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.goodbyeplease.com/2017/07/10/Rolling-rocks-downhill/" data-id="cuidiqcFQbfSaRzFBi88K_IMQ" data-title="Rolling rocks downhill" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.goodbyeplease.com/2017/07/10/Rolling-rocks-downhill/" data-id="cuidfOCUAfthQzT394Q4uNgHz" data-title="Rolling rocks downhill" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
